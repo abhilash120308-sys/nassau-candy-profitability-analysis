@@ -40,23 +40,23 @@ NAV_SECTIONS: list[str] = [
 ]
 
 ACTION_COLORS = {
-    "On Target": "#10B981",
+    "On Target": "#0D9488",
     "Repricing": "#F59E0B",
-    "Cost Renegotiation": "#F97316",
-    "Discontinuation Review": "#EF4444",
+    "Cost Renegotiation": "#E11D48",
+    "Discontinuation Review": "#9F1239",
 }
 
 DIVISION_COLORS = {
-    "Chocolate": "#8B5E3C",
-    "Sugar": "#EC4899",
-    "Other": "#2563EB",
-    "Unassigned": "#64748B",
+    "Chocolate": "#78350F",
+    "Sugar": "#E11D48",
+    "Other": "#0D9488",
+    "Unassigned": "#94A3B8",
 }
 
 LIGHT_MARGIN_COLORSCALE = [
-    [0.0, "#EF4444"],
+    [0.0, "#E11D48"],
     [0.45, "#F59E0B"],
-    [1.0, "#10B981"],
+    [1.0, "#0D9488"],
 ]
 
 
@@ -70,35 +70,35 @@ def _configure_page() -> None:
     st.markdown(
         """
         <style>
-        /* App & Main Canvas: Soft Pastel Cool Tint */
+        /* App & Main Canvas: Soft Warm Cream */
         .stApp,
         [data-testid="stAppViewContainer"],
         [data-testid="stMain"] {
-            background: linear-gradient(180deg, #F0F7FF 0%, #F1F5F9 45%, #F8FAFC 100%) !important;
-            color: #0F172A;
+            background-color: #FFFBF7 !important;
+            color: #1C1917;
         }
         [data-testid="stHeader"] {
-            background-color: rgba(240, 247, 255, 0.85) !important;
+            background-color: rgba(255, 251, 247, 0.88) !important;
             backdrop-filter: blur(8px);
-            border-bottom: 1px solid #DBEAFE;
+            border-bottom: 1px solid #FED7AA;
         }
         .block-container {
             padding-top: 3.75rem !important;
             padding-bottom: 2.5rem !important;
         }
 
-        /* Typography & Pastel Hero Header Banner */
+        /* Typography & Warm Pastel Hero Banner */
         h1, h2, h3, h4, h5, h6 {
-            color: #0F172A !important;
+            color: #1C1917 !important;
         }
         .app-header {
-            background: linear-gradient(135deg, #EFF6FF 0%, #EEF2FF 50%, #F0FDF4 100%) !important;
-            border: 1px solid #BFDBFE !important;
+            background: linear-gradient(135deg, #FFF1F2 0%, #FFFBEB 50%, #F0FDFA 100%) !important;
+            border: 1px solid #FDE68A !important;
             border-radius: 14px;
             padding: 1rem 1.35rem;
             margin-top: 0.75rem;
             margin-bottom: 1.25rem;
-            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.06);
+            box-shadow: 0 4px 12px rgba(120, 53, 15, 0.05);
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -106,42 +106,42 @@ def _configure_page() -> None:
             flex-wrap: wrap;
         }
         .app-header-title {
-            color: #0F172A;
+            color: #1C1917;
             font-size: 1.42rem;
             font-weight: 700;
             line-height: 1.25;
             margin: 0;
         }
         .app-header-subtitle {
-            color: #334155;
+            color: #44403C;
             font-size: 0.91rem;
             margin: 0.25rem 0 0 0;
         }
         .app-header-badge {
             background-color: #FFFFFF;
-            color: #1E40AF;
-            border: 1px solid #BFDBFE;
+            color: #0F766E;
+            border: 1px solid #99F6E4;
             border-radius: 9999px;
             padding: 0.3rem 0.85rem;
             font-size: 0.78rem;
             font-weight: 600;
             white-space: nowrap;
-            box-shadow: 0 1px 2px rgba(37, 99, 235, 0.06);
+            box-shadow: 0 1px 2px rgba(13, 148, 136, 0.08);
         }
         .section-caption {
-            color: #475569;
+            color: #57534E;
             font-size: 0.93rem;
             margin-top: -0.35rem;
             margin-bottom: 1rem;
         }
 
-        /* Sidebar Soft Blue-Slate Surface & Logo */
+        /* Sidebar Soft Peach-Cream Surface & Logo */
         section[data-testid="stSidebar"] {
-            background-color: #F4F7FC !important;
-            border-right: 1px solid #DBEAFE !important;
+            background-color: #FFF7ED !important;
+            border-right: 1px solid #FED7AA !important;
         }
         section[data-testid="stSidebar"] > div {
-            background-color: #F4F7FC !important;
+            background-color: #FFF7ED !important;
         }
         section[data-testid="stSidebar"] [data-testid="stImage"] {
             display: flex;
@@ -150,29 +150,29 @@ def _configure_page() -> None:
             margin-bottom: 0.25rem;
         }
         .sidebar-brand-fallback {
-            background: linear-gradient(135deg, #FFFFFF 0%, #EFF6FF 100%);
-            border: 1px solid #BFDBFE;
+            background: linear-gradient(135deg, #FFF1F2 0%, #FFFBEB 100%);
+            border: 1px solid #FDE68A;
             border-radius: 12px;
             padding: 0.75rem 0.9rem;
             text-align: center;
             margin-bottom: 0.25rem;
-            box-shadow: 0 1px 4px rgba(37, 99, 235, 0.05);
+            box-shadow: 0 1px 4px rgba(120, 53, 15, 0.05);
         }
         .sidebar-brand-fallback-title {
-            color: #0F172A;
+            color: #1C1917;
             font-weight: 700;
             font-size: 0.98rem;
             margin: 0;
         }
         .sidebar-brand-fallback-sub {
-            color: #2563EB;
+            color: #0D9488;
             font-weight: 600;
             font-size: 0.75rem;
             margin: 0.15rem 0 0 0;
         }
         .sidebar-divider {
             border: none;
-            border-top: 1px solid #DBEAFE;
+            border-top: 1px solid #FED7AA;
             margin: 0.65rem 0 0.9rem 0;
         }
         section[data-testid="stSidebar"] h1,
@@ -180,20 +180,20 @@ def _configure_page() -> None:
         section[data-testid="stSidebar"] h3,
         section[data-testid="stSidebar"] label,
         section[data-testid="stSidebar"] p {
-            color: #0F172A;
+            color: #1C1917;
         }
         section[data-testid="stSidebar"] [data-testid="stCaptionContainer"] p {
-            color: #475569 !important;
+            color: #57534E !important;
         }
         section[data-testid="stSidebar"] [data-testid="stFileUploaderDropzone"] {
             background-color: #FFFFFF !important;
-            border: 1px dashed #93C5FD !important;
+            border: 1px dashed #F59E0B !important;
             border-radius: 10px !important;
-            color: #334155 !important;
+            color: #44403C !important;
         }
         section[data-testid="stSidebar"] [data-testid="stExpander"] {
             background-color: #FFFFFF !important;
-            border: 1px solid #DBEAFE !important;
+            border: 1px solid #FED7AA !important;
             border-radius: 10px !important;
             margin-bottom: 0.55rem;
         }
@@ -204,11 +204,11 @@ def _configure_page() -> None:
         }
         .st-key-top_nav div[role="radiogroup"] {
             background-color: #FFFFFF;
-            border: 1px solid #DBEAFE;
+            border: 1px solid #FED7AA;
             border-radius: 14px;
             padding: 0.4rem;
             gap: 0.45rem;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+            box-shadow: 0 2px 8px rgba(28, 25, 23, 0.05);
             display: flex;
             flex-direction: row;
             flex-wrap: wrap;
@@ -222,30 +222,30 @@ def _configure_page() -> None:
             margin: 0 !important;
             cursor: pointer;
             transition: background-color 0.15s ease, color 0.15s ease, box-shadow 0.15s ease;
-            background-color: #EFF6FF !important;
-            border: 1px solid #DBEAFE !important;
+            background-color: #CCFBF1 !important;
+            border: 1px solid #99F6E4 !important;
             min-width: 180px;
         }
         .st-key-top_nav label[data-baseweb="radio"] > div:first-child {
             display: none !important;
         }
         .st-key-top_nav label[data-baseweb="radio"] p {
-            color: #1E40AF !important;
+            color: #0F766E !important;
             font-weight: 600 !important;
             font-size: 0.9rem !important;
             margin: 0 !important;
             text-align: center;
         }
         .st-key-top_nav label[data-baseweb="radio"]:hover {
-            background-color: #DBEAFE !important;
+            background-color: #99F6E4 !important;
         }
         .st-key-top_nav label[data-baseweb="radio"]:hover p {
-            color: #1E3A8A !important;
+            color: #115E59 !important;
         }
         .st-key-top_nav label[data-baseweb="radio"]:has(input:checked) {
-            background-color: #2563EB !important;
-            border-color: #2563EB !important;
-            box-shadow: 0 3px 8px rgba(37, 99, 235, 0.28) !important;
+            background-color: #0D9488 !important;
+            border-color: #0D9488 !important;
+            box-shadow: 0 3px 8px rgba(13, 148, 136, 0.28) !important;
         }
         .st-key-top_nav label[data-baseweb="radio"]:has(input:checked) p {
             color: #FFFFFF !important;
@@ -255,17 +255,17 @@ def _configure_page() -> None:
         /* Executive KPI Cards */
         div[data-testid="stMetric"] {
             background-color: #FFFFFF !important;
-            border: 1px solid #E2E8F0 !important;
-            border-top: 4px solid #3B82F6 !important;
+            border: 1px solid #E7E5E4 !important;
+            border-top: 4px solid #0D9488 !important;
             border-radius: 12px !important;
             padding: 0.95rem 1.1rem !important;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
+            box-shadow: 0 2px 8px rgba(28, 25, 23, 0.05) !important;
         }
         /* Overview 4-Card Soft Pastel Tints */
         .st-key-overview_kpis div[data-testid="stHorizontalBlock"] > div:nth-child(1) div[data-testid="stMetric"] {
-            background-color: #EFF6FF !important;
-            border: 1px solid #BFDBFE !important;
-            border-top: 4px solid #3B82F6 !important;
+            background-color: #F0FDFA !important;
+            border: 1px solid #99F6E4 !important;
+            border-top: 4px solid #0D9488 !important;
         }
         .st-key-overview_kpis div[data-testid="stHorizontalBlock"] > div:nth-child(2) div[data-testid="stMetric"] {
             background-color: #ECFDF5 !important;
@@ -273,24 +273,24 @@ def _configure_page() -> None:
             border-top: 4px solid #10B981 !important;
         }
         .st-key-overview_kpis div[data-testid="stHorizontalBlock"] > div:nth-child(3) div[data-testid="stMetric"] {
-            background-color: #EEF2FF !important;
-            border: 1px solid #C7D2FE !important;
-            border-top: 4px solid #6366F1 !important;
+            background-color: #FFFBEB !important;
+            border: 1px solid #FDE68A !important;
+            border-top: 4px solid #F59E0B !important;
         }
         .st-key-overview_kpis div[data-testid="stHorizontalBlock"] > div:nth-child(4) div[data-testid="stMetric"] {
             background-color: #FFF1F2 !important;
             border: 1px solid #FECDD3 !important;
-            border-top: 4px solid #F43F5E !important;
+            border-top: 4px solid #E11D48 !important;
         }
         div[data-testid="stMetricLabel"],
         div[data-testid="stMetricLabel"] p {
-            color: #475569 !important;
+            color: #57534E !important;
             font-weight: 600 !important;
             font-size: 0.86rem !important;
         }
         div[data-testid="stMetricValue"],
         div[data-testid="stMetricValue"] > div {
-            color: #0F172A !important;
+            color: #1C1917 !important;
             font-weight: 700 !important;
         }
         div[data-testid="stMetricDelta"] {
@@ -306,80 +306,53 @@ def _configure_page() -> None:
         div[data-testid="stMetricDelta"] svg {
             fill: currentColor !important;
         }
-        /* Green Pill: Positive / On Target */
+        /* Green/Teal Pill: Positive / On Target */
         div[data-testid="stMetricDelta"][style*="rgb(9, 171, 59)"],
         div[data-testid="stMetricDelta"][style*="rgb(23, 114, 51)"],
         div[data-testid="stMetricDelta"][style*="rgb(21, 130, 55)"] {
             background-color: #DCFCE7 !important;
             color: #166534 !important;
         }
-        /* Red/Coral Pill: Margin Risk / Action Needed */
+        /* Berry Pill: Margin Risk / Action Needed */
         div[data-testid="stMetricDelta"][style*="rgb(255, 43, 43)"],
         div[data-testid="stMetricDelta"][style*="rgb(189, 64, 67)"],
         div[data-testid="stMetricDelta"][style*="rgb(197, 34, 31)"] {
-            background-color: #FEE2E2 !important;
-            color: #991B1B !important;
+            background-color: #FFE4E6 !important;
+            color: #9F1239 !important;
         }
-        /* Blue Pill: Informational / Neutral Metrics */
+        /* Teal Pill: Informational / Neutral Metrics */
         div[data-testid="stMetricDelta"][style*="rgb(0, 104, 201)"],
         div[data-testid="stMetricDelta"][style*="rgb(28, 131, 225)"],
         div[data-testid="stMetricDelta"][style*="rgba(49, 51, 63"] {
-            background-color: #DBEAFE !important;
-            color: #1E40AF !important;
+            background-color: #CCFBF1 !important;
+            color: #0F766E !important;
         }
 
         /* Chart Cards */
         div[data-testid="stPlotlyChart"] {
             background-color: #FFFFFF !important;
-            border: 1px solid #E2E8F0 !important;
+            border: 1px solid #E7E5E4 !important;
             border-radius: 14px !important;
             padding: 0.75rem 0.75rem 0.35rem 0.75rem !important;
-            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05) !important;
+            box-shadow: 0 2px 8px rgba(28, 25, 23, 0.05) !important;
             overflow: hidden !important;
             margin-bottom: 0.75rem !important;
-        }
-
-        /* Tabs */
-        div[data-baseweb="tab-list"] {
-            gap: 0.4rem;
-            border-bottom: 1px solid #E2E8F0;
-            background-color: transparent;
-        }
-        button[data-baseweb="tab"] {
-            color: #475569 !important;
-            font-weight: 500 !important;
-            padding: 0.55rem 0.95rem !important;
-            border-radius: 8px 8px 0 0 !important;
-            background-color: transparent !important;
-        }
-        button[data-baseweb="tab"]:hover {
-            color: #0F172A !important;
-            background-color: #F1F5F9 !important;
-        }
-        button[data-baseweb="tab"][aria-selected="true"] {
-            color: #0F172A !important;
-            font-weight: 700 !important;
-            background-color: #FFFFFF !important;
-        }
-        div[data-baseweb="tab-highlight"] {
-            background-color: #2563EB !important;
-            height: 3px !important;
         }
 
         /* Dataframes, Radio Controls & Dividers */
         [data-testid="stDataFrame"] {
             background-color: #FFFFFF !important;
-            border: 1px solid #E2E8F0 !important;
+            border: 1px solid #E7E5E4 !important;
             border-radius: 10px !important;
             padding: 0.2rem !important;
-            box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04) !important;
+            box-shadow: 0 1px 3px rgba(28, 25, 23, 0.04) !important;
         }
         div[data-testid="stRadio"] label p {
-            color: #334155 !important;
+            color: #44403C !important;
             font-weight: 500 !important;
         }
         hr {
-            border-color: #E2E8F0 !important;
+            border-color: #FED7AA !important;
         }
         </style>
         """,
@@ -388,43 +361,43 @@ def _configure_page() -> None:
 
 
 def _apply_light_plotly_theme(fig: go.Figure, **layout_kwargs: Any) -> go.Figure:
-    """Apply consistent executive light-theme styling across all Plotly figures."""
+    """Apply consistent warm executive light-theme styling across all Plotly figures."""
     base_layout: dict[str, Any] = dict(
         template="plotly_white",
         paper_bgcolor="#FFFFFF",
         plot_bgcolor="#FFFFFF",
-        font=dict(color="#0F172A", size=12),
-        title=dict(font=dict(color="#0F172A", size=15)),
+        font=dict(color="#1C1917", size=12),
+        title=dict(font=dict(color="#1C1917", size=15)),
         legend=dict(
-            font=dict(color="#334155", size=11),
-            title_font=dict(color="#0F172A", size=12),
-            bgcolor="rgba(255, 255, 255, 0.92)",
+            font=dict(color="#44403C", size=11),
+            title_font=dict(color="#1C1917", size=12),
+            bgcolor="rgba(255, 255, 255, 0.94)",
         ),
         hoverlabel=dict(
             bgcolor="#FFFFFF",
-            bordercolor="#CBD5E1",
-            font=dict(color="#0F172A", size=12),
+            bordercolor="#E7E5E4",
+            font=dict(color="#1C1917", size=12),
         ),
         coloraxis_colorbar=dict(
-            title_font=dict(color="#0F172A"),
-            tickfont=dict(color="#334155"),
+            title_font=dict(color="#1C1917"),
+            tickfont=dict(color="#44403C"),
         ),
     )
     base_layout.update(layout_kwargs)
     fig.update_layout(**base_layout)
     fig.update_xaxes(
-        title_font=dict(color="#334155"),
-        tickfont=dict(color="#334155"),
-        gridcolor="#E2E8F0",
-        linecolor="#CBD5E1",
-        zerolinecolor="#CBD5E1",
+        title_font=dict(color="#44403C"),
+        tickfont=dict(color="#44403C"),
+        gridcolor="#F1ECE6",
+        linecolor="#D6D3D1",
+        zerolinecolor="#D6D3D1",
     )
     fig.update_yaxes(
-        title_font=dict(color="#334155"),
-        tickfont=dict(color="#334155"),
-        gridcolor="#E2E8F0",
-        linecolor="#CBD5E1",
-        zerolinecolor="#CBD5E1",
+        title_font=dict(color="#44403C"),
+        tickfont=dict(color="#44403C"),
+        gridcolor="#F1ECE6",
+        linecolor="#D6D3D1",
+        zerolinecolor="#D6D3D1",
     )
     return fig
 
@@ -432,10 +405,10 @@ def _apply_light_plotly_theme(fig: go.Figure, **layout_kwargs: Any) -> go.Figure
 def _color_action_badge(val: str) -> str:
     """Return light-pastel badge styles for operational action tags."""
     color_map = {
-        "On Target": "background-color: #DCFCE7; color: #166534; font-weight: 600;",
+        "On Target": "background-color: #CCFBF1; color: #0F766E; font-weight: 600;",
         "Repricing": "background-color: #FEF3C7; color: #92400E; font-weight: 600;",
-        "Cost Renegotiation": "background-color: #FFEDD5; color: #9A3412; font-weight: 600;",
-        "Discontinuation Review": "background-color: #FEE2E2; color: #991B1B; font-weight: 600;",
+        "Cost Renegotiation": "background-color: #FFE4E6; color: #9F1239; font-weight: 600;",
+        "Discontinuation Review": "background-color: #FECDD3; color: #881337; font-weight: 600;",
     }
     return color_map.get(str(val), "")
 
@@ -443,9 +416,9 @@ def _color_action_badge(val: str) -> str:
 def _color_risk_badge(val: str) -> str:
     """Return light-pastel badge styles for concentration risk levels."""
     color_map = {
-        "Low": "background-color: #DCFCE7; color: #166534; font-weight: 600;",
+        "Low": "background-color: #CCFBF1; color: #0F766E; font-weight: 600;",
         "Moderate": "background-color: #FEF3C7; color: #92400E; font-weight: 600;",
-        "High": "background-color: #FEE2E2; color: #991B1B; font-weight: 600;",
+        "High": "background-color: #FFE4E6; color: #9F1239; font-weight: 600;",
     }
     return color_map.get(str(val), "")
 
@@ -454,12 +427,12 @@ def _color_margin_text(val: float) -> str:
     if pd.isna(val):
         return ""
     if val <= 0:
-        return "color: #DC2626; font-weight: 700;"
+        return "color: #E11D48; font-weight: 700;"
     if val < 25:
         return "color: #D97706; font-weight: 600;"
     if val >= 40:
-        return "color: #059669; font-weight: 600;"
-    return "color: #0F172A;"
+        return "color: #0D9488; font-weight: 600;"
+    return "color: #1C1917;"
 
 
 @st.cache_data(show_spinner=False)
@@ -496,7 +469,7 @@ def _style_leaderboard(df: pd.DataFrame) -> pd.io.formats.style.Styler:
     view_df = df[display_cols].copy()
 
     styler = (
-        view_df.style.set_properties(**{"background-color": "#FFFFFF", "color": "#0F172A"})
+        view_df.style.set_properties(**{"background-color": "#FFFFFF", "color": "#1C1917"})
         .format(
             {
                 "Total Sales": "${:,.0f}",
@@ -594,10 +567,10 @@ def _render_overview_tab(
         fig_margin.add_vline(
             x=margin_threshold,
             line_dash="dash",
-            line_color="#0F172A",
+            line_color="#1C1917",
             annotation_text=f"Target {margin_threshold:.0f}%",
             annotation_position="top right",
-            annotation_font_color="#0F172A",
+            annotation_font_color="#1C1917",
         )
         _apply_light_plotly_theme(
             fig_margin,
@@ -631,7 +604,7 @@ def _render_overview_tab(
                 x=contrib_df["Profit Contribution (%)"],
                 name="Profit Contribution (%)",
                 orientation="h",
-                marker_color="#2563EB",
+                marker_color="#0D9488",
             )
         )
         _apply_light_plotly_theme(
@@ -647,7 +620,7 @@ def _render_overview_tab(
                 y=1.02,
                 xanchor="right",
                 x=1,
-                font=dict(color="#334155"),
+                font=dict(color="#44403C"),
             ),
         )
         st.plotly_chart(fig_contrib, width="stretch")
@@ -700,7 +673,7 @@ def _render_division_tab(
                 marker_color="#94A3B8",
                 text=division_df["Total Sales"].map(lambda v: f"${v:,.0f}"),
                 textposition="outside",
-                textfont=dict(color="#0F172A"),
+                textfont=dict(color="#1C1917"),
             )
         )
         fig_div.add_trace(
@@ -708,10 +681,10 @@ def _render_division_tab(
                 x=division_df["Division"],
                 y=division_df["Total Gross Profit"],
                 name="Total Gross Profit ($)",
-                marker_color="#2563EB",
+                marker_color="#0D9488",
                 text=division_df["Total Gross Profit"].map(lambda v: f"${v:,.0f}"),
                 textposition="outside",
-                textfont=dict(color="#0F172A"),
+                textfont=dict(color="#1C1917"),
             )
         )
         _apply_light_plotly_theme(
@@ -727,7 +700,7 @@ def _render_division_tab(
                 y=1.02,
                 xanchor="right",
                 x=1,
-                font=dict(color="#334155"),
+                font=dict(color="#44403C"),
             ),
         )
         st.plotly_chart(fig_div, width="stretch")
@@ -763,9 +736,9 @@ def _render_division_tab(
         fig_dist.add_hline(
             y=margin_threshold,
             line_dash="dash",
-            line_color="#0F172A",
+            line_color="#1C1917",
             annotation_text=f"Target {margin_threshold:.0f}%",
-            annotation_font_color="#0F172A",
+            annotation_font_color="#1C1917",
         )
         _apply_light_plotly_theme(
             fig_dist,
@@ -793,9 +766,9 @@ def _render_division_tab(
         fig_trend.add_hline(
             y=margin_threshold,
             line_dash="dot",
-            line_color="#475569",
+            line_color="#78716C",
             annotation_text=f"Target {margin_threshold:.0f}%",
-            annotation_font_color="#334155",
+            annotation_font_color="#44403C",
         )
         _apply_light_plotly_theme(
             fig_trend,
@@ -806,7 +779,7 @@ def _render_division_tab(
         st.plotly_chart(fig_trend, width="stretch")
 
     st.dataframe(
-        division_df.style.set_properties(**{"background-color": "#FFFFFF", "color": "#0F172A"})
+        division_df.style.set_properties(**{"background-color": "#FFFFFF", "color": "#1C1917"})
         .format(
             {
                 "Total Sales": "${:,.0f}",
@@ -894,7 +867,7 @@ def _render_diagnostics_tab(product_df: pd.DataFrame, margin_threshold: float) -
             y="Total Cost",
             size="Bubble Size",
             color="Performance Category",
-            color_discrete_sequence=["#10B981", "#2563EB", "#F97316", "#EF4444"],
+            color_discrete_sequence=["#0D9488", "#F59E0B", "#E11D48", "#78350F"],
             hover_name="Product Name",
             hover_data={
                 "Division": True,
@@ -919,7 +892,7 @@ def _render_diagnostics_tab(product_df: pd.DataFrame, margin_threshold: float) -
             y=x_line,
             mode="lines",
             name="Break-Even (0% Margin)",
-            line=dict(color="#EF4444", dash="dot", width=1.8),
+            line=dict(color="#E11D48", dash="dot", width=1.8),
         )
     )
     target_cost_ratio = max(0.0, 1.0 - (margin_threshold / 100.0))
@@ -929,7 +902,7 @@ def _render_diagnostics_tab(product_df: pd.DataFrame, margin_threshold: float) -
             y=x_line * target_cost_ratio,
             mode="lines",
             name=f"Target Margin Boundary ({margin_threshold:.0f}%)",
-            line=dict(color="#0F172A", dash="dash", width=1.8),
+            line=dict(color="#1C1917", dash="dash", width=1.8),
         )
     )
 
@@ -990,7 +963,7 @@ def _render_diagnostics_tab(product_df: pd.DataFrame, margin_threshold: float) -
         ]
         st.dataframe(
             risk_df[risk_display_cols]
-            .style.set_properties(**{"background-color": "#FFFFFF", "color": "#0F172A"})
+            .style.set_properties(**{"background-color": "#FFFFFF", "color": "#1C1917"})
             .format(
                 {
                     "Total Sales": "${:,.0f}",
@@ -1066,7 +1039,8 @@ def _render_pareto_geo_tab(
                 x=pareto_df["Product Name"],
                 y=pareto_df[sort_metric],
                 name=f"{sort_metric} ($)",
-                marker_color="#60A5FA",
+                marker_color="#0D9488",
+                opacity=0.82,
             ),
             secondary_y=False,
         )
@@ -1076,7 +1050,7 @@ def _render_pareto_geo_tab(
                 y=pareto_df["Cumulative Profit (%)"],
                 name="Cumulative Profit (%)",
                 mode="lines+markers",
-                line=dict(color="#10B981", width=3),
+                line=dict(color="#F59E0B", width=3),
             ),
             secondary_y=True,
         )
@@ -1086,18 +1060,18 @@ def _render_pareto_geo_tab(
                 y=pareto_df["Cumulative Revenue (%)"],
                 name="Cumulative Revenue (%)",
                 mode="lines+markers",
-                line=dict(color="#2563EB", width=2.5, dash="dash"),
+                line=dict(color="#78350F", width=2.5, dash="dash"),
             ),
             secondary_y=True,
         )
         fig_pareto.add_hline(
             y=80,
             line_dash="dot",
-            line_color="#EF4444",
+            line_color="#E11D48",
             secondary_y=True,
             annotation_text="80% Pareto Threshold",
             annotation_position="top left",
-            annotation_font_color="#991B1B",
+            annotation_font_color="#9F1239",
         )
         _apply_light_plotly_theme(
             fig_pareto,
@@ -1110,20 +1084,20 @@ def _render_pareto_geo_tab(
                 y=1.02,
                 xanchor="right",
                 x=1,
-                font=dict(color="#334155"),
+                font=dict(color="#44403C"),
             ),
         )
         fig_pareto.update_yaxes(
             title_text=f"{sort_metric} ($)",
-            title_font=dict(color="#334155"),
-            tickfont=dict(color="#334155"),
-            gridcolor="#E2E8F0",
+            title_font=dict(color="#44403C"),
+            tickfont=dict(color="#44403C"),
+            gridcolor="#F1ECE6",
             secondary_y=False,
         )
         fig_pareto.update_yaxes(
             title_text="Cumulative Share (%)",
-            title_font=dict(color="#334155"),
-            tickfont=dict(color="#334155"),
+            title_font=dict(color="#44403C"),
+            tickfont=dict(color="#44403C"),
             range=[0, 108],
             showgrid=False,
             secondary_y=True,
@@ -1134,7 +1108,7 @@ def _render_pareto_geo_tab(
     dep_df = compute_dependency_risks(filtered_df)
     if not dep_df.empty:
         st.dataframe(
-            dep_df.style.set_properties(**{"background-color": "#FFFFFF", "color": "#0F172A"})
+            dep_df.style.set_properties(**{"background-color": "#FFFFFF", "color": "#1C1917"})
             .format(
                 {
                     "Top Entity Profit Share (%)": "{:.1f}%",
@@ -1187,10 +1161,10 @@ def _render_pareto_geo_tab(
                 margin=dict(l=0, r=0, t=42, b=0),
                 geo=dict(
                     bgcolor="#FFFFFF",
-                    lakecolor="#EFF6FF",
-                    landcolor="#F1F5F9",
-                    subunitcolor="#CBD5E1",
-                    countrycolor="#94A3B8",
+                    lakecolor="#F0FDFA",
+                    landcolor="#FFF7ED",
+                    subunitcolor="#FED7AA",
+                    countrycolor="#D6D3D1",
                     showlakes=True,
                 ),
             )
@@ -1208,7 +1182,7 @@ def _render_pareto_geo_tab(
             height=420,
             title="Gross Profit & Margin by Region",
         )
-        fig_reg.update_traces(textposition="outside", textfont=dict(color="#0F172A"))
+        fig_reg.update_traces(textposition="outside", textfont=dict(color="#1C1917"))
         _apply_light_plotly_theme(
             fig_reg,
             margin=dict(l=10, r=10, t=42, b=10),
@@ -1229,7 +1203,7 @@ def _render_pareto_geo_tab(
                 "Total Units",
             ]
         ]
-        .style.set_properties(**{"background-color": "#FFFFFF", "color": "#0F172A"})
+        .style.set_properties(**{"background-color": "#FFFFFF", "color": "#1C1917"})
         .format(
             {
                 "Total Sales": "${:,.0f}",
